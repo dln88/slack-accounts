@@ -2,6 +2,8 @@
 
 A small macOS app that wraps the Slack web client so you can stay signed in to **several accounts in the same workspace**, across any number of workspaces, in one window. Its main goal is making it hard to send from the wrong account.
 
+This is an independent project. It isn't made, endorsed or supported by Slack. It loads Slack's own web client and uses no Slack API.
+
 ```
 [Workspace rail] [Account rail] [ banner: account · workspace ]
                                 [ Slack (real web client)     ]
