@@ -1,0 +1,25 @@
+appId: local.slack-accounts.app
+productName: Slack Accounts
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+asar: true
+# Flips the hardening fuses, then ad-hoc signs the app (no Apple Developer ID needed for personal use).
+afterPack: build/after-pack.cjs
+mac:
+  target:
+    - target: dmg
+      arch: [arm64]
+  category: public.app-category.productivity
+  icon: build/icon.png
+  # Signing happens in after-pack.cjs (ad-hoc), so electron-builder's own signing is skipped.
+  identity: null
+  hardenedRuntime: false
+  extendInfo:
+    NSMicrophoneUsageDescription: Slack huddles and clips use your microphone.
+    NSCameraUsageDescription: Slack huddles and clips use your camera.
+dmg:
+  title: Slack Accounts
